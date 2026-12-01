@@ -540,8 +540,7 @@ of the concerned test modules:
  pytestmark = pytest.mark.order(1)
 
 
- def test_1():
-     ...
+ def test_1(): ...
 
 In this case, all tests in the module will have the same order marker. As the test order
 is not changed for tests with the same order number, the tests *inside* each module will be run
