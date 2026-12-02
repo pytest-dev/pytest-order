@@ -7,6 +7,7 @@ from _pytest.main import Session
 from _pytest.mark import Mark
 from pytest import Function
 
+from .selection import DependencySelectionPlugin
 from .sorter import Sorter
 
 
@@ -46,6 +47,14 @@ def pytest_configure(config: Config) -> None:
         hook_function
     )
     config.pluginmanager.register(OrderingPlugin(), "orderingplugin")
+    if config.getoption("order_include_dependencies"):
+        if not config.getoption("order_dependencies"):
+            raise pytest.UsageError(
+                "--order-include-dependencies requires --order-dependencies"
+            )
+        config.pluginmanager.register(
+            DependencySelectionPlugin(), "order_dependency_selection"
+        )
 
 
 def pytest_addoption(parser: Parser) -> None:
@@ -106,6 +115,15 @@ def pytest_addoption(parser: Parser) -> None:
         dest="order_dependencies",
         help=(
             "If set, dependencies added by pytest-dependency will be ordered if needed."
+        ),
+    )
+    group.addoption(
+        "--order-include-dependencies",
+        action="store_true",
+        dest="order_include_dependencies",
+        help=(
+            "Include collected prerequisites of tests selected by -k. "
+            "Requires --order-dependencies."
         ),
     )
     group.addoption(

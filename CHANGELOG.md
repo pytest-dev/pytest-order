@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New features
+- added `--order-include-dependencies` to include collected prerequisites when
+  selecting tests with `-k` and `--order-dependencies`
+
 ### Changes
 - added official support for Python 3.15
 
