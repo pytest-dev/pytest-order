@@ -34,6 +34,7 @@ extensions = [
     "sphinx.ext.coverage",
     "sphinx.ext.viewcode",
     "sphinx.ext.githubpages",  # puts .nojekyll file into source
+    "myst_parser",
 ]
 
 # Add any paths that contain templates here, relative to this directory.

@@ -11,3 +11,11 @@ Content of the documentation
    usage
    configuration
    other_plugins
+
+.. toctree::
+    :caption: About the project
+    :hidden:
+
+    release_notes
+    contributing
+    license

@@ -95,10 +95,20 @@ yields the output:
 
 Contributing
 ------------
-Contributions are very welcome. Tests can be run with
+
+Contributions are very welcome - refer to the
+[contributing guide](https://pytest-order.readthedocs.io/en/latest/contributing.html) for details. Tests can be run with
 [tox](https://tox.readthedocs.io/en/latest/), please ensure
 the coverage at least stays the same before you submit a pull request.
 
+We are always grateful for meaningful contributions - refer to the
+[contributing guide](https://pytest-order.readthedocs.io/en/latest/contributing.html)
+for more information. However, we value human contributions, not purly
+AI-generated code. The usage of AI tools is helpful and completely fine,
+provided that the authors use them as tools and understand what they are doing.
+Our policy regarding AI contributions is in line with the respective
+[pytest policy](https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy).
+Please refer to that policy for details and background.
 License
 -------
 Distributed under the terms of the [MIT](http://opensource.org/licenses/MIT)
