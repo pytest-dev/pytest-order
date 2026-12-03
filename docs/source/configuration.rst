@@ -450,6 +450,12 @@ and ``pytest-dependency`` skip behavior. An ``order(before=...)`` or
 ``order(after=...)`` marker alone specifies order, not a prerequisite, and does
 not select additional tests.
 
+On pytest 6, the deprecated ``-k '-expr'`` syntax still works. The deprecated
+``-k 'expr:'`` syntax, which selects a suffix of the collection order, cannot be
+combined with this option: adding an earlier prerequisite could change that
+suffix and select unrelated tests. Use a standard ``-k`` expression instead.
+Without this option, pytest 6's existing keyword behavior is unchanged.
+
 .. _order-marker-prefix:
 
 ``--order-marker-prefix``

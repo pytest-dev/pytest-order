@@ -35,7 +35,9 @@ def test_selection_is_opt_in(dependency_flow):
     assert_outcomes(result, skipped=1, deselected=2)
 
 
-@pytest.mark.parametrize("keyword", ["consumer", "consumer and not setup"])
+@pytest.mark.parametrize(
+    "keyword", ["consumer", "consumer and not setup", "\nconsumer"]
+)
 def test_include_dependencies(dependency_flow, keyword):
     result = dependency_flow.runpytest(*OPTIONS, "-k", keyword, "-v")
     assert_outcomes(result, passed=2, deselected=1)
@@ -353,3 +355,68 @@ def test_invalid_selection_expression(dependency_flow, option):
     result = dependency_flow.runpytest(*OPTIONS, *args, option, "(")
     assert result.ret == pytest.ExitCode.USAGE_ERROR
     result.stderr.fnmatch_lines([f"*Wrong expression passed to '{option}'*"])
+
+
+@pytest.mark.skipif(
+    pytest.__version__.split(".", 1)[0] != "6",
+    reason="Legacy syntax exists only in pytest 6",
+)
+def test_legacy_negative_keyword(test_path):
+    test_path.makepyfile(
+        test_flow="""
+        import pytest
+
+        @pytest.mark.dependency(depends=["test_excluded_setup"])
+        def test_consumer():
+            pass
+
+        @pytest.mark.dependency()
+        def test_excluded_setup():
+            pass
+
+        def test_excluded_unrelated():
+            pass
+        """
+    )
+    result = test_path.runpytest(*OPTIONS, "-k=-excluded")
+    assert_outcomes(result, passed=2, deselected=1)
+    result.stdout.fnmatch_lines(["*Use `-k 'not expr'` instead.*"])
+
+
+@pytest.mark.skipif(
+    pytest.__version__.split(".", 1)[0] != "6",
+    reason="Legacy syntax exists only in pytest 6",
+)
+def test_legacy_suffix_requires_standard_expression(dependency_flow):
+    result = dependency_flow.runpytest(*OPTIONS, "-k", "consumer:")
+    assert result.ret == pytest.ExitCode.USAGE_ERROR
+    result.stderr.fnmatch_lines(
+        ["*deprecated*'-k expr:'*use a standard -k expression*"]
+    )
+
+    # Without the opt-in flag, pytest's original suffix-selection behavior is preserved.
+    result = dependency_flow.runpytest("--order-dependencies", "-k", "consumer:")
+    assert_outcomes(result, passed=3)
+
+
+@pytest.mark.skipif(
+    pytest.__version__.split(".", 1)[0] == "6",
+    reason="A trailing colon is legacy syntax in pytest 6",
+)
+def test_modern_colon_keyword(test_path):
+    test_path.makepyfile(
+        test_flow="""
+        import pytest
+
+        @pytest.mark.parametrize("value", [pytest.param(1, id="tail:")])
+        @pytest.mark.dependency(depends=["test_setup"])
+        def test_consumer(value):
+            pass
+
+        @pytest.mark.dependency()
+        def test_setup():
+            pass
+        """
+    )
+    result = test_path.runpytest(*OPTIONS, "-k", "tail:")
+    assert_outcomes(result, passed=2)
