@@ -44,4 +44,4 @@ repos:
     rev: v2.4.1
     hooks:
       - id: mypy
-        exclude: (docs|pyfakefs/tests)
+        exclude: docs

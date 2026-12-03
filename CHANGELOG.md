@@ -20,6 +20,11 @@
   `--order-group-scope` is used
   (see [#279](https://github.com/pytest-dev/pytest-order/pull/279))
 
+### Documentation
+- added issue and PR templates
+- added contributing guide, including AI usage guidelines
+- added project section to documentation
+
 ## [Version 1.5.0](https://pypi.org/project/pytest-order/1.5.0/) (2026-06-13)
 Adds option to abort tests after a failed ordering.
 
