@@ -423,7 +423,7 @@ adds ordering to the existing functionality if needed.
 .. _order-include-dependencies:
 
 ``--order-include-dependencies``
--------------------------------
+--------------------------------
 Normally, ``-k`` selects tests independently of their dependencies. For example,
 ``pytest -k test_a --order-dependencies`` selects only ``test_a`` in the example
 above, so ``pytest-dependency`` skips it because ``test_b`` did not run.
