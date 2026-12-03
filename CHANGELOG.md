@@ -6,6 +6,8 @@
 - added official support for Python 3.15
 
 ### Fixes
+- `--order-scope-level` rejects negative values instead of accepting an invalid
+  scope level
 - class-level relative ordering resolves nested classes and includes their nested tests
 - relative ordering resolves whole-test labels when parameter IDs contain brackets or node separators
   (see [#272](https://github.com/pytest-dev/pytest-order/issues/272))
