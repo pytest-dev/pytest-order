@@ -420,6 +420,42 @@ adds ordering to the existing functionality if needed.
   detected at collection time and therefore are not included in ordering.
   The same is true for the `dynamic compilation of marked parameters`_.
 
+.. _order-include-dependencies:
+
+``--order-include-dependencies``
+--------------------------------
+Normally, ``-k`` selects tests independently of their dependencies. For example,
+``pytest -k test_a --order-dependencies`` selects only ``test_a`` in the example
+above, so ``pytest-dependency`` skips it because ``test_b`` did not run.
+
+Use ``--order-include-dependencies`` together with ``--order-dependencies`` to
+also select its collected prerequisites::
+
+    $ pytest tests -vv -k test_a --order-dependencies --order-include-dependencies
+    ...
+    test_dep.py::test_b PASSED
+    test_dep.py::test_a PASSED
+
+Dependencies declared by ``dependency`` markers are followed transitively.
+Their names and module, class, package or session scopes are interpreted as in
+``pytest-dependency``. Parameterized dependencies can be named explicitly or
+referred to by their full parameterized test name. The prerequisite does not
+need to match ``-k`` itself, even if the expression explicitly excludes its name.
+
+This option only expands keyword selection. It does not collect tests outside
+the paths given on the command line, override ``-m`` or ``--deselect``, or undo
+another plugin's deselection. Dependencies added at runtime cannot be included.
+Unknown dependencies and dependency cycles retain the usual ordering warnings
+and ``pytest-dependency`` skip behavior. An ``order(before=...)`` or
+``order(after=...)`` marker alone specifies order, not a prerequisite, and does
+not select additional tests.
+
+On pytest 6, the deprecated ``-k '-expr'`` syntax still works. The deprecated
+``-k 'expr:'`` syntax, which selects a suffix of the collection order, cannot be
+combined with this option: adding an earlier prerequisite could change that
+suffix and select unrelated tests. Use a standard ``-k`` expression instead.
+Without this option, pytest 6's existing keyword behavior is unchanged.
+
 .. _order-marker-prefix:
 
 ``--order-marker-prefix``
