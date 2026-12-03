@@ -124,6 +124,14 @@ def test_dir_level2(fixture_path, capsys):
     )
 
 
+def test_negative_scope_level(fixture_path):
+    result = fixture_path.runpytest("--order-scope-level=-1")
+    assert result.ret == pytest.ExitCode.USAGE_ERROR
+    result.stderr.fnmatch_lines(
+        ["*error: argument --order-scope-level: -1 is not a non-negative integer"]
+    )
+
+
 @pytest.mark.skipif(
     pytest.__version__.startswith("3.7."),
     reason="Warning does not appear in output in pytest < 3.8",

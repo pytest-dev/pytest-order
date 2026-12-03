@@ -1,3 +1,4 @@
+from argparse import ArgumentTypeError
 from collections.abc import Callable, Generator
 
 import pytest
@@ -8,6 +9,13 @@ from _pytest.mark import Mark
 from pytest import Function
 
 from .sorter import Sorter
+
+
+def _non_negative_int(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise ArgumentTypeError(f"{value} is not a non-negative integer")
+    return number
 
 
 def pytest_configure(config: Config) -> None:
@@ -73,7 +81,7 @@ def pytest_addoption(parser: Parser) -> None:
     group.addoption(
         "--order-scope-level",
         action="store",
-        type=int,
+        type=_non_negative_int,
         dest="order_scope_level",
         help=(
             "Defines that the given directory level is used as order scope. "
